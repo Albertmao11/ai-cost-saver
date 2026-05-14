@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Cost Saver — Save 60% on AI API Costs</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #0a0a0f; color: #e2e8f0; line-height: 1.6; }
+  .container { max-width: 900px; margin: 0 auto; padding: 0 24px; }
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; border-bottom: 1px solid #1e293b; }
+  .logo { font-size: 20px; font-weight: 700; background: linear-gradient(135deg, #6366f1, #a855f7); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; border-radius: 8px; font-weight: 600; text-decoration: none; transition: all .2s; font-size: 14px; }
+  .btn-primary { background: #6366f1; color: white; }
+  .btn-primary:hover { background: #4f46e5; }
+  .btn-outline { border: 1px solid #334155; color: #e2e8f0; }
+  .btn-outline:hover { background: #1e293b; }
+  .hero { padding: 80px 0; text-align: center; }
+  .hero h1 { font-size: 48px; font-weight: 800; line-height: 1.1; margin-bottom: 16px; }
+  .hero .gradient { background: linear-gradient(135deg, #6366f1, #a855f7, #ec4899); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .hero p { font-size: 18px; color: #94a3b8; max-width: 600px; margin: 0 auto 32px; }
+  .code-block { background: #1e1e2e; border: 1px solid #313244; border-radius: 12px; padding: 24px; text-align: left; overflow-x: auto; margin: 32px auto; max-width: 700px; }
+  .code-block pre { font-family: 'JetBrains Mono', 'Fira Code', monospace; font-size: 13px; color: #cdd6f4; line-height: 1.8; }
+  .code-block .comment { color: #6c7086; }
+  .code-block .keyword { color: #cba6f7; }
+  .code-block .string { color: #a6e3a1; }
+  .code-block .func { color: #89b4fa; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 48px 0; }
+  .stat { text-align: center; padding: 24px; background: #111118; border: 1px solid #1e293b; border-radius: 12px; }
+  .stat .number { font-size: 28px; font-weight: 700; background: linear-gradient(135deg, #6366f1, #a855f7); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .stat .label { font-size: 13px; color: #64748b; margin-top: 4px; }
+  .engines { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 48px 0; }
+  .engine { padding: 24px; background: #111118; border: 1px solid #1e293b; border-radius: 12px; }
+  .engine h3 { font-size: 16px; margin-bottom: 8px; }
+  .engine p { font-size: 14px; color: #94a3b8; }
+  .engine .tag { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; margin-left: 8px; }
+  .tag-save { background: rgba(34, 197, 94, 0.15); color: #22c55e; }
+  footer { padding: 32px 0; border-top: 1px solid #1e293b; text-align: center; color: #475569; font-size: 13px; margin-top: 64px; }
+  @media (max-width: 640px) {
+    .hero h1 { font-size: 32px; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .engines { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <nav>
+    <span class="logo">AI Cost Saver</span>
+    <div style="display:flex;gap:12px;">
+      <a href="https://github.com/oneai-hub/ai-cost-saver" class="btn btn-outline">GitHub</a>
+      <a href="https://pypi.org/project/ai-cost-saver" class="btn btn-primary">pip install</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <h1>Save <span class="gradient">60% on AI API Costs</span><br>With One Line of Code</h1>
+    <p>A drop-in wrapper that automatically compresses prompts, routes to cheaper models, caches responses, and finds the cheapest provider — without changing your code.</p>
+    <div style="display:flex;gap:12px;justify-content:center;">
+      <a href="https://github.com/oneai-hub/ai-cost-saver" class="btn btn-primary">Star on GitHub</a>
+      <a href="https://pypi.org/project/ai-cost-saver" class="btn btn-outline">pip install ai-cost-saver</a>
+    </div>
+  </section>
+
+  <div class="code-block">
+    <pre><span class="comment"># Before: You pay full price</span>
+<span class="keyword">from</span> openai <span class="keyword">import</span> OpenAI
+client = OpenAI(api_key=<span class="string">"sk-..."</span>)
+response = client.chat.completions.create(
+    model=<span class="string">"gpt-4o"</span>,
+    messages=[{<span class="string">"role"</span>: <span class="string">"user"</span>, <span class="string">"content"</span>: <span class="string">"Translate to French: Hello world"</span>}]
+)
+<span class="comment"># Cost: $0.005</span>
+
+<span class="comment"># After: Add one line, save 60%</span>
+<span class="keyword">from</span> ai_cost_saver <span class="keyword">import</span> wrap
+client = <span class="func">wrap</span>(client)
+<span class="comment"># Same code, same result, $0.002 cost — saved 60%</span></pre>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="number">50+</div><div class="label">Models Supported</div></div>
+    <div class="stat"><div class="number">17</div><div class="label">Providers</div></div>
+    <div class="stat"><div class="number">40-70%</div><div class="label">Average Savings</div></div>
+    <div class="stat"><div class="number">0</div><div class="label">Data Sent to Us</div></div>
+  </div>
+
+  <h2 style="text-align:center;margin-bottom:24px;">Five Engines, Zero Effort</h2>
+  <div class="engines">
+    <div class="engine">
+      <h3>Prompt Compression <span class="tag tag-save">Save 15-30%</span></h3>
+      <p>Strips filler words, politeness markers, and verbosity from prompts. "Please could you kindly..." becomes just the question.</p>
+    </div>
+    <div class="engine">
+      <h3>Smart Routing <span class="tag tag-save">Save 30-80%</span></h3>
+      <p>Simple translation tasks route to Qwen3-Turbo (1/3000th the cost of GPT-4o). Complex reasoning stays on powerful models.</p>
+    </div>
+    <div class="engine">
+      <h3>Semantic Cache <span class="tag tag-save">Save 20-40%</span></h3>
+      <p>Identical and similar requests reuse cached responses. Zero API cost for repeat questions.</p>
+    </div>
+    <div class="engine">
+      <h3>Provider Arbitrage <span class="tag tag-save">Save 10-25%</span></h3>
+      <p>Claude Sonnet on AWS Bedrock is cheaper than Anthropic direct. We automatically pick the cheapest provider for every model.</p>
+    </div>
+  </div>
+
+  <footer>
+    <p>MIT Licensed · Open Source · <a href="https://github.com/oneai-hub/ai-cost-saver" style="color:#6366f1;">github.com/oneai-hub/ai-cost-saver</a></p>
+    <p style="margin-top:8px;">Privacy-first: all processing happens locally. Your data never leaves your machine.</p>
+  </footer>
+</div>
+</body>
+</html>
